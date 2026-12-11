@@ -1,52 +1,66 @@
-# Smart Toll Gate with Emergency Vehicle Priority
+# Smart Toll Gate with Emergency Priority
 
-An Arduino-based prototype that opens a toll barrier only when an authorised emergency vehicle RFID card is presented. It recognises registered cards for ambulance, police, and fire brigade. Ordinary or unregistered vehicles do not open the barrier automatically.
+This is an Arduino project that opens a model toll gate for authorised emergency vehicles only.
+
+It can recognise RFID cards for:
+- Ambulance
+- Police
+- Fire brigade
+
+Normal vehicles and unknown RFID cards cannot open the gate.
 
 ## How it works
 
-1. An emergency vehicle presents its registered RFID tag to the MFRC522 reader.
-2. The Arduino checks the tag UID against the authorised UID list in the sketch.
-3. If the UID matches, the servo raises the barrier.
-4. An HC-SR04 ultrasonic sensor placed beyond the barrier detects the vehicle passing.
-5. Once a vehicle has been detected and the sensor area remains clear for 1.5 seconds, the barrier closes.
-6. Unknown tags are rejected and the barrier remains closed.
+1. Scan an RFID card.
+2. Arduino checks whether the card is authorised.
+3. If it is authorised, the servo motor opens the gate.
+4. The ultrasonic sensor detects when the vehicle passes.
+5. After the sensor area is clear for 1.5 seconds, the gate closes.
+6. If the card is not authorised, the gate stays closed.
 
-## Hardware
+## Components needed
 
 - Arduino Uno
-- MFRC522 RFID reader and RFID cards/tags
-- Servo motor (barrier model)
+- MFRC522 RFID reader
+- RFID cards or tags
+- Servo motor
 - HC-SR04 ultrasonic sensor
-- Regulated external 5V servo supply
 - Jumper wires and breadboard
-- Logic-level shifter for MFRC522 signal lines
+- Separate regulated 5V power supply for the servo
+- Logic-level shifter for the RFID signal lines
 
-## Repository structure
+## Files in this project
 
-- `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino` — main controller firmware
-- `ReadRFID_UID/ReadRFID_UID.ino` — helper sketch to read RFID card UIDs
-- `docs/WIRING.md` — pin connections and power notes
-- `docs/SETUP_AND_TESTING.md` — library installation, UID setup, and testing
-- `docs/SYSTEM_OVERVIEW.md` — system workflow and limitations
+- `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino` — main Arduino code
+- `ReadRFID_UID/ReadRFID_UID.ino` — code to read RFID card IDs
+- `docs/WIRING.md` — wiring details
+- `docs/SETUP_AND_TESTING.md` — setup and testing steps
+- `docs/SYSTEM_OVERVIEW.md` — how the system works
 
-## Quick start
+## How to set it up
 
-1. Install Arduino IDE.
-2. Install the MFRC522 library (MFRC522 by GithubCommunity) through Library Manager.
-3. Open `ReadRFID_UID/ReadRFID_UID.ino`, upload it, and open Serial Monitor at 9600 baud.
-4. Scan the ambulance, police, and fire brigade cards. Copy their UID bytes.
-5. Replace the example UID arrays in `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino`. The supplied code expects 4-byte UIDs; adapt the length and arrays if your cards differ.
-6. Wire the modules as described in `docs/WIRING.md`, then upload the main sketch.
+1. Install the Arduino IDE.
+2. Install the **MFRC522** library from the Arduino Library Manager.
+3. Open and upload `ReadRFID_UID/ReadRFID_UID.ino`.
+4. Open the Serial Monitor at **9600 baud** and scan each RFID card.
+5. Copy the card IDs and add them to the authorised UID list in the main sketch.
+6. Connect the components by following `docs/WIRING.md`.
+7. Open and upload `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino`.
 
-## Electrical warnings
+The main code currently expects 4-byte card IDs. If your card has a different ID length, update the code to match it.
 
-MFRC522 is a 3.3V device. Do not connect its VCC to 5V. Use a suitable logic-level shifter for Arduino Uno 5V outputs going to MFRC522 SCK, MOSI, SS, and RST. Power the servo from a separate regulated 5V supply and connect its ground to Arduino GND.
+## Important wiring notes
 
-## Safety and security limitations
+- Connect the MFRC522 to **3.3V**, not 5V.
+- Use a logic-level shifter for the Arduino Uno signals going to the MFRC522.
+- Power the servo using a separate regulated 5V supply.
+- Connect the external supply's GND to Arduino GND.
 
-This is an educational prototype, not a certified road-toll or life-safety system. Basic RFID UID comparison can be cloned and must not be treated as secure vehicle authentication. A real deployment requires cryptographically authenticated credentials, redundant safety-rated vehicle-presence and obstruction sensors, manual override, fail-safe barrier mechanics, monitoring, and compliance with applicable safety regulations.
+Check `docs/WIRING.md` before connecting the circuit.
 
-The ultrasonic sensor is not a safety-rated vehicle detector. Keep the prototype on a controlled bench/model setup. The firmware does not implement a production-grade safety controller or a timeout for a vehicle that never passes.
+## Safety note
+
+This is a small educational model, not a real toll-gate safety system. RFID card IDs can be copied, and the ultrasonic sensor is not a safety-rated vehicle detector. Do not use this project to control a real road barrier.
 
 ## License
 
