@@ -23,8 +23,8 @@ An Arduino-based prototype that opens a toll barrier only when an authorised eme
 
 ## Repository structure
 
-- `src/SmartTollGateEmergencyPriority.ino` — main controller firmware
-- `tools/ReadRFID_UID.ino` — helper sketch to read RFID card UIDs
+- `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino` — main controller firmware
+- `ReadRFID_UID/ReadRFID_UID.ino` — helper sketch to read RFID card UIDs
 - `docs/WIRING.md` — pin connections and power notes
 - `docs/SETUP_AND_TESTING.md` — library installation, UID setup, and testing
 - `docs/SYSTEM_OVERVIEW.md` — system workflow and limitations
@@ -33,9 +33,9 @@ An Arduino-based prototype that opens a toll barrier only when an authorised eme
 
 1. Install Arduino IDE.
 2. Install the MFRC522 library (MFRC522 by GithubCommunity) through Library Manager.
-3. Open `tools/ReadRFID_UID.ino`, upload it, and open Serial Monitor at 9600 baud.
+3. Open `ReadRFID_UID/ReadRFID_UID.ino`, upload it, and open Serial Monitor at 9600 baud.
 4. Scan the ambulance, police, and fire brigade cards. Copy their UID bytes.
-5. Replace the example UID arrays in `src/SmartTollGateEmergencyPriority.ino`. The supplied code expects 4-byte UIDs; adapt the length and arrays if your cards differ.
+5. Replace the example UID arrays in `SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino`. The supplied code expects 4-byte UIDs; adapt the length and arrays if your cards differ.
 6. Wire the modules as described in `docs/WIRING.md`, then upload the main sketch.
 
 ## Electrical warnings
