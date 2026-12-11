@@ -4,10 +4,10 @@
 1. Install Arduino IDE.
 2. Install the MFRC522 library (MFRC522 by GithubCommunity) through Library Manager.
 3. Servo and SPI are included with the Arduino AVR core.
-4. Open src/SmartTollGateEmergencyPriority.ino and select Arduino Uno.
+4. Open SmartTollGateEmergencyPriority/SmartTollGateEmergencyPriority.ino and select Arduino Uno.
 
 ## Register RFID cards
-1. Upload tools/ReadRFID_UID.ino.
+1. Upload ReadRFID_UID/ReadRFID_UID.ino.
 2. Open Serial Monitor at 9600 baud.
 3. Present each emergency RFID card and record the UID bytes and UID length.
 4. Replace AMBULANCE_UID, POLICE_UID, and FIRE_UID in the main sketch.
